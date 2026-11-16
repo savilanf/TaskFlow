@@ -289,4 +289,60 @@ a:hover { color: #C084FC; }
 
 .auth-divider::after {
     margin-left: 1rem;
+}/* Perbaikan badge kategori agar pas di tema gelap */
+.tf-table .badge.bg-light, 
+.category-card .badge, 
+.table .badge,
+span.badge.bg-light {
+    background-color: rgba(168, 85, 247, 0.15) !important;
+    color: #D8B4FE !important;
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    font-weight: 500;
+}
+
+/* ============================================================
+   Perbaikan Grup Tombol Status di Tabel
+   ============================================================ */
+.status-btn-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 3px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+}
+
+.status-btn {
+    padding: 0.25rem 0.6rem;
+    border-radius: 16px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.status-btn:hover {
+    color: #F8FAFC;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Status aktif dengan gaya neon ungu / warna sesuai status */
+.status-btn-belum.active  { 
+    background: rgba(148, 163, 184, 0.25); 
+    color: #F8FAFC; 
+}
+
+.status-btn-proses.active { 
+    background: rgba(245, 158, 11, 0.25); 
+    color: #FCD34D; 
+}
+
+.status-btn-selesai.active{ 
+    background: rgba(16, 185, 129, 0.25); 
+    color: #34D399; 
 }
