@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block title %}Daftar Tugas{% endblock %}
+{% block page_title %}Manajemen Daftar Tugas{% endblock %}
+{% block breadcrumb %}<span class="mx-1">/</span> Daftar Tugas{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <h1>Semua Tugas</h1>
+        <p>Total ditemukan: <strong>{{ total }}</strong> tugas</p>
+    </div>
+    <div class="page-header-right">
+        <a href="{{ url_for('tasks.add_task') }}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Tambah Tugas Baru
+        </a>
+    </div>
+</div>
+
+<!-- Filter & Pencarian Bar -->
+<form method="GET" action="{{ url_for('tasks.tasks') }}" class="filter-bar">
+    <div class="search-group">
+        <label for="search">Cari Tugas</label>
+        <div class="search-input-wrapper">
+            <i class="bi bi-search"></i>
+            <input type="text" id="search" name="search" class="form-control" placeholder="Cari judul atau deskripsi..." value="{{ search }}">
+        </div>
+    </div>
+    <div class="filter-group">
+        <label for="category">Kategori</label>
+        <select id="category" name="category" class="form-select filter-select">
+            <option value="">Semua Kategori</option>
+            {% for c in categories %}
+                <option value="{{ c.id }}" {% if filter_category == c.id %}selected{% endif %}>{{ c.nama_kategori }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="filter-group">
+        <label for="status">Status</label>
+        <select id="status" name="status" class="form-select filter-select">
+            <option value="">Semua Status</option>
+            <option value="belum" {% if filter_status == 'belum' %}selected{% endif %}>Belum Dikerjakan</option>
+            <option value="proses" {% if filter_status == 'proses' %}selected{% endif %}>Sedang Dikerjakan</option>
+            <option value="selesai" {% if filter_status == 'selesai' %}selected{% endif %}>Selesai</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label for="prioritas">Prioritas</label>
+        <select id="prioritas" name="prioritas" class="form-select filter-select">
+            <option value="">Semua Prioritas</option>
+            <option value="rendah" {% if filter_prioritas == 'rendah' %}selected{% endif %}>Rendah</option>
+            <option value="sedang" {% if filter_prioritas == 'sedang' %}selected{% endif %}>Sedang</option>
+            <option value="tinggi" {% if filter_prioritas == 'tinggi' %}selected{% endif %}>Tinggi</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label for="sort">Urutkan</label>
+        <select id="sort" name="sort" class="form-select filter-select">
+            <option value="created_at" {% if sort_by == 'created_at' %}selected{% endif %}>Terbaru Dibuat</option>
+            <option value="deadline" {% if sort_by == 'deadline' %}selected{% endif %}>Deadline Terdekat</option>
+            <option value="prioritas" {% if sort_by == 'prioritas' %}selected{% endif %}>Prioritas Tertinggi</option>
+            <option value="judul" {% if sort_by == 'judul' %}selected{% endif %}>Judul (A-Z)</option>
+        </select>
+    </div>
+    <div>
+        <a href="{{ url_for('tasks.tasks') }}" class="btn btn-secondary" title="Reset Filter">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+        </a>
+    </div>
+</form>
+
+<!-- Tabel Daftar Tugas -->
+<div class="card">
+    <div class="card-body p-0">
+        {% if tasks %}
+            <div class="table-wrapper">
+                <table class="tf-table">
+                    <thead>
+                        <tr>
+                            <th>Judul Tugas</th>
+                            <th>Kategori</th>
+                            <th>Deadline</th>
+                            <th>Prioritas</th>
+                            <th>Status</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in tasks %}
+                        <tr>
+                            <td>
+                                <a href="{{ url_for('tasks.task_detail', task_id=t.id) }}" class="fw-600">
+                                    {{ t.judul }}
+                                </a>
+                                {% if t.deskripsi %}
+                                <div style="font-size:0.75rem; color:var(--text-muted); max-width:300px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                    {{ t.deskripsi }}
+                                </div>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark">{{ t.nama_kategori }}</span>
+                            </td>
+                            <td>
+                                <span data-days-left="{{ t.days_left }}">
+                                    <i class="bi bi-calendar-event me-1"></i> {{ t.deadline }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge-prioritas badge-{{ t.prioritas }}">
+                                    {{ t.prioritas | capitalize }}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="status-btn-group">
+                                    <button type="button" class="status-btn status-btn-belum {% if t.status == 'belum' %}active{% endif %} status-btn" data-task-id="{{ t.id }}" data-status="belum" title="Belum">Belum</button>
+                                    <button type="button" class="status-btn status-btn-proses {% if t.status == 'proses' %}active{% endif %} status-btn" data-task-id="{{ t.id }}" data-status="proses" title="Proses">Proses</button>
+                                    <button type="button" class="status-btn status-btn-selesai {% if t.status == 'selesai' %}active{% endif %} status-btn" data-task-id="{{ t.id }}" data-status="selesai" title="Selesai">Selesai</button>
+                                </div>
+                                <span class="current-status-badge d-none">{{ t.status }}</span>
+                            </td>
+                            <td class="text-end">
+                                <div class="table-actions justify-content-end">
+                                    <a href="{{ url_for('tasks.task_detail', task_id=t.id) }}" class="btn btn-sm btn-secondary" title="Detail">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    <a href="{{ url_for('tasks.edit_task', task_id=t.id) }}" class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-danger btn-hapus-tugas" data-id="{{ t.id }}" data-judul="{{ t.judul }}" title="Hapus">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="bi bi-inbox"></i></div>
+                <h3>Tidak ada tugas ditemukan</h3>
+                <p>Coba ubah filter pencarian atau buat tugas baru.</p>
+                <a href="{{ url_for('tasks.add_task') }}" class="btn btn-primary">
+                    <i class="bi bi-plus-lg"></i> Tambah Tugas Baru
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

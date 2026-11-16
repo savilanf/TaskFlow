@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}Kelola Kategori{% endblock %}
+{% block page_title %}Kelola Kategori Mata Kuliah{% endblock %}
+{% block breadcrumb %}<span class="mx-1">/</span> Kategori{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-left">
+        <h1>Daftar Kategori Mata Kuliah</h1>
+        <p>Atur kategori mata kuliah untuk mengelompokkan tugas Anda.</p>
+    </div>
+    <div class="page-header-right">
+        <button type="button" class="btn btn-primary" onclick="openModal('modalTambahKategori')">
+            <i class="bi bi-plus-lg"></i> Tambah Kategori
+        </button>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% if categories %}
+        {% for c in categories %}
+        <div class="col-xl-4 col-md-6">
+            <div class="category-card h-100">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="category-card-name">{{ c.nama_kategori }}</div>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-secondary btn-icon" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li>
+                                <button type="button" class="dropdown-item btn-edit-kategori" 
+                                        data-id="{{ c.id }}" 
+                                        data-nama="{{ c.nama_kategori }}" 
+                                        data-deskripsi="{{ c.deskripsi }}">
+                                    <i class="bi bi-pencil me-2"></i> Edit
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" class="dropdown-item text-danger btn-hapus-kategori" 
+                                        data-id="{{ c.id }}" 
+                                        data-nama="{{ c.nama_kategori }}">
+                                    <i class="bi bi-trash me-2"></i> Hapus
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="category-card-desc">
+                    {{ c.deskripsi if c.deskripsi else 'Tidak ada deskripsi kategori.' }}
+                </div>
+                <div class="category-stats">
+                    <span class="category-stat-pill bg-light text-dark">
+                        <i class="bi bi-list-task text-primary"></i> Total: {{ c.jumlah_tugas }}
+                    </span>
+                    <span class="category-stat-pill" style="background:var(--warning-light); color:#B45309;">
+                        Proses: {{ c.tugas_proses }}
+                    </span>
+                    <span class="category-stat-pill" style="background:var(--success-light); color:#065F46;">
+                        Selesai: {{ c.tugas_selesai }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="card">
+                <div class="empty-state">
+                    <div class="empty-state-icon"><i class="bi bi-tags"></i></div>
+                    <h3>Belum ada kategori mata kuliah</h3>
+                    <p>Tambahkan kategori untuk mulai mengelompokkan tugas perkuliahan.</p>
+                    <button type="button" class="btn btn-primary" onclick="openModal('modalTambahKategori')">
+                        <i class="bi bi-plus-lg"></i> Tambah Kategori
+                    </button>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Modal Tambah Kategori -->
+<div id="modalTambahKategori" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="bi bi-plus-circle text-primary"></i> Tambah Kategori Baru</h3>
+            <button type="button" class="modal-close">&times;</button>
+        </div>
+        <form id="formTambahKategori">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="add_nama">Nama Kategori <span class="required">*</span></label>
+                    <input type="text" id="add_nama" name="nama_kategori" class="form-control" placeholder="Contoh: Pemrograman Web" required>
+                </div>
+                <div class="form-group mb-0">
+                    <label class="form-label" for="add_deskripsi">Deskripsi</label>
+                    <textarea id="add_deskripsi" name="deskripsi" class="form-control" placeholder="Deskripsi singkat mengenai mata kuliah..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-close" onclick="closeModal('modalTambahKategori')">Batal</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> Tambah Kategori
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Edit Kategori -->
+<div id="modalEditKategori" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title"><i class="bi bi-pencil text-primary"></i> Edit Kategori</h3>
+            <button type="button" class="modal-close">&times;</button>
+        </div>
+        <form id="formEditKategori">
+            <input type="hidden" name="cat_id" id="edit_cat_id">
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="edit_nama">Nama Kategori <span class="required">*</span></label>
+                    <input type="text" id="edit_nama" name="nama_kategori" class="form-control" required>
+                </div>
+                <div class="form-group mb-0">
+                    <label class="form-label" for="edit_deskripsi">Deskripsi</label>
+                    <textarea id="edit_deskripsi" name="deskripsi" class="form-control"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary modal-close" onclick="closeModal('modalEditKategori')">Batal</button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-circle"></i> Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Hapus Kategori -->
+<div id="modalHapusKategori" class="modal-overlay">
+    <div class="modal-box" style="max-width: 400px;">
+        <div class="modal-header">
+            <h3 class="modal-title text-danger"><i class="bi bi-exclamation-triangle"></i> Hapus Kategori</h3>
+            <button type="button" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <p>Apakah Anda yakin ingin menghapus kategori <strong id="hapusKategoriNama"></strong>?</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0;">Catatan: Kategori tidak dapat dihapus jika masih terhubung dengan tugas aktif.</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary modal-close" onclick="closeModal('modalHapusKategori')">Batal</button>
+            <button type="button" id="konfirmasiHapusKategori" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Hapus
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
