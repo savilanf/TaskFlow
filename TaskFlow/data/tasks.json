@@ -1,0 +1,68 @@
+[
+  {
+    "id": "task001",
+    "user_id": "user001",
+    "category_id": "cat001",
+    "judul": "Membuat Aplikasi Web Flask",
+    "deskripsi": "Membuat aplikasi web task management menggunakan Python Flask dengan fitur CRUD lengkap, autentikasi pengguna, dan penyimpanan data JSON.",
+    "deadline": "2026-11-20",
+    "status": "proses",
+    "prioritas": "tinggi",
+    "created_at": "2026-11-10 10:00:00"
+  },
+  {
+    "id": "task002",
+    "user_id": "user001",
+    "category_id": "cat002",
+    "judul": "Laporan Praktikum Basis Data",
+    "deskripsi": "Membuat laporan hasil praktikum perancangan ERD dan implementasi database menggunakan MySQL. Mencakup normalisasi tabel hingga 3NF.",
+    "deadline": "2026-11-25",
+    "status": "belum",
+    "prioritas": "sedang",
+    "created_at": "2026-11-11 09:00:00"
+  },
+  {
+    "id": "task003",
+    "user_id": "user001",
+    "category_id": "cat003",
+    "judul": "Implementasi Algoritma Sorting",
+    "deskripsi": "Mengimplementasikan dan membandingkan performa algoritma Bubble Sort, Quick Sort, dan Merge Sort dalam Python. Analisis kompleksitas waktu dan ruang.",
+    "deadline": "2026-11-30",
+    "status": "belum",
+    "prioritas": "rendah",
+    "created_at": "2026-11-12 11:00:00"
+  },
+  {
+    "id": "task004",
+    "user_id": "user001",
+    "category_id": "cat001",
+    "judul": "Desain UI/UX Dashboard",
+    "deskripsi": "Membuat desain mockup dashboard aplikasi menggunakan Figma. Mencakup wireframe, prototype, dan panduan gaya visual.",
+    "deadline": "2026-11-11",
+    "status": "selesai",
+    "prioritas": "tinggi",
+    "created_at": "2026-11-05 08:00:00"
+  },
+  {
+    "id": "task005",
+    "user_id": "user001",
+    "category_id": "cat004",
+    "judul": "Konfigurasi Jaringan LAN",
+    "deskripsi": "Melakukan konfigurasi jaringan LAN di laboratorium komputer menggunakan Cisco Packet Tracer. Mencakup pengaturan IP, routing, dan firewall.",
+    "deadline": "2026-11-15",
+    "status": "selesai",
+    "prioritas": "sedang",
+    "created_at": "2026-11-08 14:00:00"
+  },
+  {
+    "id": "task006",
+    "user_id": "user001",
+    "category_id": "cat002",
+    "judul": "Query Optimisasi Database",
+    "deskripsi": "Mengoptimasi query SQL yang lambat menggunakan indexing, explain plan, dan teknik optimisasi lainnya.",
+    "deadline": "2026-11-18",
+    "status": "proses",
+    "prioritas": "tinggi",
+    "created_at": "2026-11-14 10:00:00"
+  }
+]

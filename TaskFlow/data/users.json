@@ -1,0 +1,26 @@
+[
+  {
+    "id": "user001",
+    "nama": "Admin TaskFlow",
+    "email": "admin@taskflow.com",
+    "password": "pbkdf2:sha256:600000$nC0GDfMVYfMMK5fj$d02cb368b74c56d6efebd6fe1aaa72a8c8d6f92cb151dac046d50c12f2b71bb4",
+    "role": "admin",
+    "created_at": "2026-11-01 08:00:00"
+  },
+  {
+    "id": "user002",
+    "nama": "Budi Santoso",
+    "email": "budi@email.com",
+    "password": "pbkdf2:sha256:600000$AKRsE5F0dhAPJdM0$902c79ab041d11e5e6505b483302cb0bf92dd759109c9e52063e114999391b4d",
+    "role": "mahasiswa",
+    "created_at": "2026-11-02 09:00:00"
+  },
+  {
+    "id": "471453e620a1",
+    "nama": "Dilla",
+    "email": "dilla@gmail.com",
+    "password": "pbkdf2:sha256:600000$LOoBCeT8PMPFdefx$e478d8b3ff223ddae334e81488e957a85ba67dadc8e165d0e966f19308dbe035",
+    "role": "mahasiswa",
+    "created_at": "2026-11-16 19:01:38"
+  }
+]
