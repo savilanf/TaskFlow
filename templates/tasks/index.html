@@ -112,9 +112,9 @@
                             </td>
                             <td>
                                 <div class="status-btn-group">
-                                    <button type="button" class="status-btn status-btn-belum {% if t.status == 'belum' %}active{% endif %} status-btn" data-task-id="{{ t.id }}" data-status="belum" title="Belum">Belum</button>
-                                    <button type="button" class="status-btn status-btn-proses {% if t.status == 'proses' %}active{% endif %} status-btn" data-task-id="{{ t.id }}" data-status="proses" title="Proses">Proses</button>
-                                    <button type="button" class="status-btn status-btn-selesai {% if t.status == 'selesai' %}active{% endif %} status-btn" data-task-id="{{ t.id }}" data-status="selesai" title="Selesai">Selesai</button>
+                                    <button type="button" class="status-btn status-btn-belum {% if t.status == 'belum' %}active{% endif %}" data-task-id="{{ t.id }}" data-status="belum" title="Belum">Belum</button>
+                                    <button type="button" class="status-btn status-btn-proses {% if t.status == 'proses' %}active{% endif %}" data-task-id="{{ t.id }}" data-status="proses" title="Proses">Proses</button>
+                                    <button type="button" class="status-btn status-btn-selesai {% if t.status == 'selesai' %}active{% endif %}" data-task-id="{{ t.id }}" data-status="selesai" title="Selesai">Selesai</button>
                                 </div>
                                 <span class="current-status-badge d-none">{{ t.status }}</span>
                             </td>

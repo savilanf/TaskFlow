@@ -4,7 +4,6 @@ Menginisialisasi Flask, mendaftarkan blueprint, dan memuat data awal.
 """
 
 import os
-import secrets
 from flask import Flask, redirect, url_for
 
 # Inisialisasi aplikasi Flask

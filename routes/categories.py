@@ -3,7 +3,7 @@ categories.py – Route CRUD untuk manajemen kategori.
 Mendukung operasi AJAX (mengembalikan JSON response).
 """
 
-from flask import Blueprint, render_template, request, session, jsonify, flash, redirect, url_for
+from flask import Blueprint, render_template, request, session, jsonify
 from helpers.auth_helper import login_required
 from helpers.json_storage import read_json, write_json, generate_id, get_timestamp
 

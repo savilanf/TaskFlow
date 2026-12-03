@@ -3,7 +3,7 @@ dashboard.py – Route untuk halaman dashboard utama.
 Menampilkan statistik tugas dan daftar tugas terbaru.
 """
 
-from flask import Blueprint, render_template, session, redirect, url_for
+from flask import Blueprint, render_template, session
 from helpers.auth_helper import login_required
 from helpers.json_storage import read_json
 from datetime import datetime, timedelta
