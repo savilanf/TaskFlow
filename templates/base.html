@@ -73,6 +73,12 @@
                 <i class="bi bi-person-circle"></i>
                 <span>Profil Saya</span>
             </a>
+
+            <a href="{{ url_for('team.team') }}"
+               class="nav-link {% if request.blueprint == 'team' %}active{% endif %}">
+                <i class="bi bi-people"></i>
+                <span>Our Team</span>
+            </a>
         </div>
 
         <!-- Footer Sidebar: Info User -->

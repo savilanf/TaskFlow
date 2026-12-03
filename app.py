@@ -25,12 +25,14 @@ from routes.dashboard import dashboard_bp
 from routes.tasks import tasks_bp
 from routes.categories import categories_bp
 from routes.profile import profile_bp
+from routes.team import team_bp
 
 app.register_blueprint(auth_bp)
 app.register_blueprint(dashboard_bp)
 app.register_blueprint(tasks_bp)
 app.register_blueprint(categories_bp)
 app.register_blueprint(profile_bp)
+app.register_blueprint(team_bp)
 
 
 # ==========================================================

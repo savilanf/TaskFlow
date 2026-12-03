@@ -5,6 +5,8 @@ Menggunakan threading.Lock() agar data tidak rusak saat diakses bersamaan.
 
 import json
 import os
+import shutil
+import tempfile
 import threading
 import uuid
 from datetime import datetime
@@ -12,12 +14,27 @@ from datetime import datetime
 # Lock global untuk mencegah akses bersamaan (thread-safe)
 _lock = threading.Lock()
 
-# Path ke folder data
-DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
+# Path ke folder data bawaan (seed) dan folder data aktif
+BASE_DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data')
+IS_VERCEL = bool(os.environ.get('VERCEL'))
+DATA_DIR = os.path.join(tempfile.gettempdir(), 'taskflow_data') if IS_VERCEL else BASE_DATA_DIR
+
+
+def _ensure_seeded(filename):
+    """Pada environment serverless read-only (Vercel), salin data seed ke /tmp saat pertama kali diakses."""
+    if not IS_VERCEL:
+        return
+    target = os.path.join(DATA_DIR, filename)
+    if not os.path.exists(target):
+        os.makedirs(DATA_DIR, exist_ok=True)
+        seed_path = os.path.join(BASE_DATA_DIR, filename)
+        if os.path.exists(seed_path):
+            shutil.copy2(seed_path, target)
 
 
 def _get_path(filename):
     """Mengembalikan path lengkap ke file JSON."""
+    _ensure_seeded(filename)
     return os.path.join(DATA_DIR, filename)
 
 
